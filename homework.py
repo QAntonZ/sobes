@@ -1,8 +1,4 @@
-import sys
-from dbm.sqlite3 import error
-
-
-class stack:
+class Stack:
     def __init__(self):
         self.body = []
 
@@ -26,18 +22,21 @@ class stack:
         return len(self.body)
 
 def zadacha(spis):
-    st = stack()
+    st = Stack()
     skobki = {")" : "(", "]" : "[", '}' : "{"}
     for item in spis:
         if item in skobki.values():
             st.push(item)
-        else:
+        elif item in skobki:
             if len(st.body) == 0 or skobki[item] != st.peek():
-                return  ("Не верно")
+                return  ("Несбалансированно")
             else:
                 st.pop()
     if st.is_empty() == True:
-        return ("Верно")
+        return ("Сбалансированно")
     else:
-        return  ("Не верно")
+        return  ("Несбалансированно")
 
+if __name__ == '__main__':
+    user_input = input("Введите строку со скобками: ")
+    print(zadacha(user_input))

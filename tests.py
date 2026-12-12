@@ -1,17 +1,17 @@
 import pytest
-from homework import stack, zadacha
+from homework import Stack, zadacha
 
 
 @pytest.fixture
 def create_not_empty_stack():
-    st = stack()
+    st = Stack()
     for i in range(10):
         st.body.append(i)
     yield st
 
 @pytest.fixture
 def create_empty_stack():
-    st = stack()
+    st = Stack()
     yield st
 
 
@@ -36,16 +36,16 @@ def test_peek(create_not_empty_stack):
 def test_size(create_not_empty_stack):
     assert create_not_empty_stack.size() == len(create_not_empty_stack.body)
 
-@pytest.mark.parametrize("item", [
-    "(((([{}]))))",
-    "[([])((([[[]]])))]{()}",
-    "{{[()]}}",
-    "}{}",
-    "{{[(])]}}",
-    "[[{())}]"
+@pytest.mark.parametrize("item, expected", [
+    ("(((([{}]))))", "Сбалансированно"),
+    ("[([])((([[[]]])))]{()}", "Сбалансированно"),
+    ("{{[()]}}", "Сбалансированно"),
+    ("}{}", "Несбалансированно"),
+    ("{{[(])]}}", "Несбалансированно"),
+    ("[[{())}]", "Несбалансированно")
 ])
 
-def test_skobs(create_empty_stack, item):
+def test_skobs(create_empty_stack, item, expected):
     for i in reversed(item):
         create_empty_stack.push(i)
-    assert zadacha(create_empty_stack.body) == "Верно"
+    assert zadacha(create_empty_stack.body) == expected
